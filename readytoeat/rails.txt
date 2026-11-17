@@ -1,0 +1,49 @@
+rails generate rspec:controller welcome
+
+rails generate model Comment body:text post:references
+
+rack mini profiler/ NewRelic
+
+cache_classes = true
+
+performance
+  one single user's experience
+  perceived performance - showing circle when a page is loading
+
+
+Throughput
+  No of requests handled per second by the server
+
+Scalability
+  The ability of handling increased workload efficiently and to be enlarged
+  to handle such an increase
+
+Performance solutions
+  Server Side
+    Faster Ruby - latest version
+    Database Query - fewer queries, Faster Queries
+    View Caching & Russian Doll Caching
+
+  Client Side
+    Browser caching
+    Turbolinks & pjax
+
+Ruby version upgrade
+  1.9 to 2.1 ->48%
+  Mark & Sweep - Data in the heap need not be duplicated as the metadata for the
+  process rests in the ruby process and not in the heap
+  Apache Bench used to
+
+  1. load time
+  2. response time
+  3. mean response time
+  4. median response time
+
+  ab -n10 url -> serial Requests
+  ab -n10 -c url -> parallel requests
+  ab -n10 -k url  -> connection live
+
+  5. Yes, the RUBY_GC_HEAP_OLDOBJECT_LIMIT_FACTOR environment variable is still present
+  and can be used to tune Ruby's garbage collection in Ruby 3.0
+  6. Ruby's garbage collector is an integral part of the language runtime and operates automatically in the background
+. However, you can interact with it and trigger actions using the built-in GC

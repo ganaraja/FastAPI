@@ -1,0 +1,147 @@
+/*Build a small Python application that assigns support tickets to agents.
+
+-- Requirements --
+** A Ticket has **
+- An ID
+- A required skill such as billing, technical, or security
+- A priority: low, normal, or high
+- An optional assigned agent
+- A status: open, assigned, or resolved
+
+** An Agent has **
+- An ID and name
+- A set of skills
+- A maximum ticket capacity
+- A current number of assigned tickets
+
+Create a TicketAssignmentService that assigns an open ticket to an eligible agent.
+
+** An agent is eligible when **
+- They have the ticket’s required skill.
+- They have not reached their capacity.
+- The chosen agent should be the eligible agent with the fewest active tickets.
+
+** Business Rules **
+- A ticket cannot be assigned more than once.
+- Resolving a ticket reduces the assigned agent’s workload.
+- Resolving an unassigned or already resolved ticket must fail.
+- Assignment must fail clearly when no eligible agent exists.
+
+// EXAMPLE
+// Ticket requires: billing
+
+// Alice:
+//   Skills: billing, security
+//   Active tickets: 2
+//   Capacity: 5
+
+// Bob:
+//   Skills: billing
+//   Active tickets: 1
+//   Capacity: 1
+
+// Charlie:
+//   Skills: technical
+//   Active tickets: 0
+//   Capacity: 5
+//
+// SO:
+// The ticket should be assigned to Alice:
+// Bob has the required skill but is at capacity.
+// Charlie has capacity but lacks the required skill.
+// Alice is therefore the only eligible agent.
+
+- Invalid operations should throw domain-specific exceptions.
+
+** Extensibility Requirement **
+The agent-selection algorithm must be behind an interface so another strategy could be added later without changing Ticket or Agent.
+
+** Completion Checklist -- good solution should include: **
+ -- Ticket
+ -- Agent
+ -- AssignmentStrategy
+ -- LeastLoadedAssignmentStrategy
+ -- TicketAssignmentService
+*/
+
+// Global Exception
+
+// public class NoAvailableAgents extends \Exception {}
+
+// // EXAMPLE
+// interface AssignmentStrategy
+// {
+//     /**
+//      * @param list<Agent> $agents
+//      */
+//     public function selectAgent(Ticket $ticket, array $agents): ?Agent;
+// }
+
+// // Implement:
+// final class LeastLoadedAssignmentStrategy implements AssignmentStrategy
+// {
+// // ...
+// }
+
+Class Ticket:
+	int ID
+  enum skill: [billing, technical, security]
+	enum priority: [low, normal, high]
+  int assigned_agent = 0
+  enum status: [open, assigned, resolved]
+
+	def __init__(	id, sk, pty, a_agt, status)
+       ID = id
+      skill
+	enum priority: [low, normal, high]
+  int assigned_agent
+  enum status: [open, assigned, resolved]
+
+
+Class Agent:
+	int ID
+  str name
+- A set of skills
+- A maximum ticket capacity
+- A current number of assigned tickets
+	def __init__(	id, sk, pty, a_agt, status)
+     ID = id
+      str name
+    - A set of skills
+    - A maximum ticket capacity
+
+abs AssignmentStrategy:
+			Ticket ticket
+      Agent agents
+			def __init__(Ticket tkt, Agent agents[]):
+					ticket = tkt
+          agents = agents
+      abs def process():
+					pass
+
+Class LeastLoadedAssignmentStrategy(AssignmentStrategy):
+		Ticket ticket
+    Agent agents
+    int NOT_ASSIGNED = 0
+		def __init__(Ticket tkt, Agent agents[]):
+				ticket = tkt
+        agents = agents
+
+
+ // ** An agent is eligible when **
+// - They have the ticket’s required skill.
+// - They have not reached their capacity.
+// - The chosen agent should be the eligible agent with the fewest active tickets.
+
+// ** Business Rules **
+// - A ticket cannot be assigned more than once.
+// - Resolving a ticket reduces the assigned agent’s workload.
+// - Resolving an unassigned or already resolved ticket must fail.
+// - Assignment must fail clearly when no eligible agent exists.
+
+    def process():
+			if ticket.assigned != NOT_ASSIGNED:
+     		if
+
+
+Class TicketAssignmentService:

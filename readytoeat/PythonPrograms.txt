@@ -1,0 +1,2055 @@
+def longestUniqueSubstr(s):
+    n = len(s)
+    res = 0
+
+    for i in range(n):
+
+        # Initializing all characters as not visited
+        vis = [False] * 26
+
+        for j in range(i, n):
+
+            # If current character is visited
+            # Break the loop
+            if vis[ord(s[j]) - ord('a')] == True:
+                break
+
+            # Else update the result if this window is larger,
+            # and mark current character as visited.
+            else:
+                res = max(res, j - i + 1)
+                vis[ord(s[j]) - ord('a')] = True
+    return res
+
+
+if __name__ == "__main__":
+    s = "geeksforgeeks"
+    print(longestUniqueSubstr(s))
+
+================================================================================
+import asyncio
+
+async def main():
+    print("Hello ...")
+    await asyncio.sleep(1)
+    print("... World!")
+
+asyncio.run(main())
+
+
+import asyncio
+
+async def printer(name: str, times: int) -> None:
+    for i in range(times):
+        print(name)
+    await asyncio.sleep(1)
+
+async def main():
+    await asyncio.gather(
+        printer("A", 3),
+        printer("B", 3),
+    )
+
+asyncio.run(main())
+
+================================================================================
+
+from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/")
+
+async ap.get(/hello/{name}):
+  if (len(name)!= 0):
+
+    return {result: {"name": 'Gana', "age": "35"}
+  else
+    return http.status = 404
+
+
+
+Write a FastAPI endpoint /hello/{name} which:
+    accepts name as path parameter
+    returns JSON response
+    validates empty name
+    returns proper HTTP error if invalid
+impo
+    async ap.get()->/users/{user_id}:
+      if (user_id < 0):
+
+        return http.status = 400
+
+    elif user_id > 1000:
+      return http.staus = 404
+      else
+        user_details = User.find_by_id(user_id)
+        return json
+from fastapi import FastAPI, HTTPException
+
+app = FastAPI()
+
+@app.get("/hello/{name}")
+async def say_hello(name: str):
+    if not name.strip():
+        raise HTTPException(
+            status_code=400,
+            detail="Name cannot be empty"
+        )
+    return {
+        "message": f"Hello {name}"
+    }
+
+================================================================================
+from fastapi import FastAPI, HTTPException
+
+app = FastAPI()
+
+
+@app.get("/users/{user_id}")
+async def get_user(user_id: int):
+    if user_id < 0:
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid user_id"
+        )
+
+    if user_id > 1000:
+        raise HTTPException(
+            status_code=404,
+            detail="User not found"
+        )
+
+    return {
+        "user_id": user_id,
+        "name": "Rahul"
+    }
+
+================================================================================
+
+original_list = [1, 2, 3]
+cloned_list = original_list.copy()
+===
+original_list = [1, 2, 3]
+cloned_list = original_list[:]
+====
+original_list = [1, 2, 3]
+cloned_list = list(original_list)
+=========
+class Person:
+    def __init__(self, name):
+        self.name = name
+
+    def __eq__(self, other):
+        if isinstance(other, Person):
+            return self.name == other.name
+        return False
+
+p1 = Person("Alice")
+p2 = Person("Alice")
+p3 = Person("Bob")
+
+print(p1 == p2)  # True
+print(p1 == p3)  # False
+=================================================================================
+reverse_clone = lambda lst: lst[::-1]
+
+
+my_list = [1, 2, 3, 4, 5]
+cloned_reversed = reverse_clone(my_list)
+print(cloned_reversed)  # Output: [5, 4, 3, 2, 1]
+=================================================================================
+your_list = [1, 2, 3, 4, 5]
+result = sum(map(lambda x: x**2, filter(lambda x: x % 2 != 0, your_list)))
+print(result)  # Output: 35 (1^2 + 3^2 + 5^2 = 1 + 9 + 25)
+
+================================================================================
+def file_len(fname):
+    with open(fname) as f:
+        for i, l in enumerate(f):
+            pass
+    return i + 1
+
+================================================================================
+>>> import inspect
+>>> inspect.getargspec(foo)
+ArgSpec(args=['bar', 'baz', 'spam'], varargs=None, keywords='kw', defaults=('eggs',))
+>>> inspect.getargspec(foo).args
+['bar', 'baz', 'spam']
+=============================
+ordered dict
+=============================
+packaging
+=========
+pandas - two ways to create dataframe
+read_csv
+read_excel
+DataFrame(dictionary)
+=============================
+python unit test - pytest
+
+
+=============================
+Kafka questions
+===============
+Replication
+Transaction
+
+
+=============================
+
+
+
+python web service
+yarn
+database queries
+json
+shell scripting
+python project and regexp
+
+==============================
+Psyco - library
+	* python run faster
+	* uses caching
+==============================
+print "Hello World"
+
+a = 'tim'
+
+print a
+
+print isinstance(a,basestring)
+
+O = "CBT Nuggets"
+print O[:-6]
+
+atuple = ( "cbt","nuggets","is",1.0)
+print atuple[0:5]
+print atuple[-4:-2]
+
+str1 = 'this is a sample string.'
+
+print str1.capitalize()
+
+print str1.count('is')
+
+print str1.replace('sample','test')
+
+print str1.split()
+
+print ','.join(str1.split())
+
+for i in range(1,11):
+    print i
+
+while(x < 10):
+    if x == 1:
+        print x
+    elif x == 2:
+        print x
+    else:
+        print '2'
+else:
+    print x
+================================================================
+
+
+=================================================================
+
+def set_list_intersection(set_list):
+  if not set_list:
+    return set()
+  result = set_list[0]
+  for s in set_list[1:]:
+    result &= s
+  return result
+
+set_list = [set([1, 2]), set([1, 3]), set([1, 4])]
+print set_list_intersection(set_list)
+# Output: set([1])
+You can also use reduce:
+
+set_list = [set([1, 2]), set([1, 3]), set([1, 4])]
+print reduce(lambda s1, s2: s1 & s2, set_list)
+# Output: set([1])
+
+
+>>> f = lambda x, y : x + y
+>>> f(1,1)
+2
+
+
+==============================================
+def fahrenheit(T):
+    return ((float(9)/5)*T + 32)
+
+def celsius(T):
+    return (float(5)/9)*(T-32)
+temp = (36.5, 37, 37.5,39)
+
+F = map(fahrenheit, temp)
+C = map(celsius, F)
+
+
+>>> a = [1,2,3,4]
+>>> b = [17,12,11,10]
+>>> c = [-1,-4,5,9]
+>>> map(lambda x,y:x+y, a,b)
+[18, 14, 14, 14]
+>>> map(lambda x,y,z:x+y+z, a,b,c)
+[17, 10, 19, 23]
+>>> map(lambda x,y,z:x+y-z, a,b,c)
+[19, 18, 9, 5]
+
+>>> f = lambda a,b: a if (a > b) else b
+>>> reduce(f, [47,11,42,102,13])
+102
+>>>
+Calculating the sum of the numbers from 1 to 100:
+>>> reduce(lambda x, y: x+y, range(1,101))
+5050
+==================================================================
+
+import os
+
+for k,v in os.environ.items():
+    print('%s = %s' % (k,v))
+
+nm = { 'Key 1':'Value 1'}
+
+for k,v in nm.items():
+    print k,v
+
+i = ["abc",123,(5,3.14), 4.20]
+query = [(5,6), 3.14]
+
+for key in query:
+    if key in i:
+        print(key,"was found")
+    else:
+        print(key,"was not found")
+
+a = 0
+
+while a < 13:
+    a += 1
+    if a == 5:
+        continue
+    if a == 10:
+        break
+    print(a)
+
+# set is immutable
+
+s1 = set([0,2,4,6])
+print s1
+print type(s1)
+s2 = set('cbtnuggets')
+print s2
+
+s1.update([10,12,14,16])
+print id(s1)
+print s1.pop()
+print id(s1)
+
+==========================================================
+
+
+
+S = [x**2 for x in range(10)]
+
+def choice_a(x):
+    print(S)
+    return
+
+def choice_b(x):
+    V = [2**i for i in range(x)]
+    print(V)
+    return
+
+def choice_c(y):
+    M = [x for x in range(y) if x % 2 == 0]
+    print(M)
+
+def choice_d():
+    return SystemExit
+
+print('Which operation do you want to perform?\n')
+print(''' )
+
+=================================================================================
+import matplotlib.pyplot as plt
+
+x = [1, 2, 3, 4]
+y = [1, 4, 2, 3]
+
+plt.plot(x, y)
+plt.xlabel('X-axis Label')
+plt.ylabel('Y-axis Label')
+plt.title('Simple Line Plot')
+plt.show()
+
+=================================================================================
+
+alist = [1,2,3,4,5,6]
+alist = [i*4 for i in alist]
+
+print alist
+
+sentence = "Saturday is the weekend Sunday is the weekstart".split()
+
+stuff = [[p.upper(),p.lower(),len(p)] for p in sentence]
+
+print stuff
+
+dic1 = { 'ay':1, 'bee':2, 'cee':3 }
+
+dic2 = {value:key for key,value in dic1.items()}
+
+print dic2
+
+
+
+def mult(val):
+    return val*9
+
+my_list = [0,1,2,10,100,1000]
+
+iter = map(mult,my_list)
+print iter
+
+#print list(iter)
+================================================================================
+QUICKSORT
+=========
+def quicksort(arr):
+    if len(arr) <= 1:
+        return arr
+    pivot = arr[len(arr) // 2]
+    left = [x for x in arr if x < pivot]
+    middle = [x for x in arr if x == pivot]
+    right = [x for x in arr if x > pivot]
+    return quicksort(left) + middle + quicksort(right)
+
+print(quicksort([3,6,8,10,1,2,1]))
+================================================================================
+Making a GET Request
+================================================================================
+
+import requests
+
+# Send a GET request to a URL
+response = requests.get('https://api.github.com/events')
+
+# Access the response object
+print(f"Status Code: {response.status_code}")
+print(f"Content Type: {response.headers['content-type']}")
+print(f"Response Text (first 200 characters): {response.text[:200]}")
+print(f"Response JSON (if applicable): {response.json()}")
+================================================================================
+Making a POST Request with Data:
+================================================================================
+
+import requests
+
+# Define the URL and data to send
+url = 'https://httpbin.org/post'
+data = {'key': 'value', 'another_key': 'another_value'}
+
+# Send a POST request with form-encoded data
+response = requests.post(url, data=data)
+
+print(f"Status Code: {response.status_code}")
+print(f"Response JSON: {response.json()}")
+================================================================================
+def greet_me(**kwargs):
+    if kwargs is not None:
+        for key, value in kwargs.iteritems():
+            print "%s == %s" %(key,value)
+
+>>> greet_me(name="yasoob")
+name == yasoob
+================================================================================
+call by sharing
+================================================================================
+
+
+def changeme(mylist):
+    mylist.append([1,2,3,4])
+    print "Values in the function",mylist
+    return
+
+mylist = [10,20,30]
+changeme(mylist)
+print("Values outside the function:",mylist)
+
+print mylist.pop()
+print mylist.pop()
+print mylist.pop()
+print mylist.pop()
+print mylist.pop()
+
+=============================
+os
+socket
+email
+ftplib
+urllib(2)
+httplib
+smtplib
+PyPI
+======================================
+
+import os
+import shutil
+
+path = os.path.join("C:/","files")
+destination = os.path.join("\\\\192.168.1.106","share")
+for r,d,f in os.walk(path):
+	for files in f:
+		if files.endswith(".txt"):
+			try:
+				shutil.copy(os.path.join(r,files),destination)
+			except IOError,e:
+				print e
+=========================================
+twisted
+
+import urllib
+import sys
+
+wp = urllib.urlopen('http://cbtnuggets.com')
+
+for line in wp:
+	sys.stdout.write(line)
+
+print wp.info
+
+======================================
+
+redirect = urllib.urlopen('http://www.microsoft.org')
+redirect.geturl()
+
+urllib.urlretrieve('www.python.org','C:/files/py.html')
+
+
+=====================================================
+
+import httplib
+files = ['/index.html','/doc/index.html']
+
+h = httplib.HTTPConnection('www.python.org',80)
+h.connect()
+
+for f in files:
+	h.request('GET',f)
+	r = h.getresponse()
+	if r.status == httplib.OK:
+		data = r.read()
+		print '::::: %s :::::' % f
+		print data
+
+h.close()
+==============
+import win32wnet
+from win32netcon import RESOURCETYPE_DISK as DISK
+
+drive_letter = "R:"
+path = "\\\\192.168.1.106\\share"
+win32wnet.WNetAddConnection2(DISK,drive_letter,path)
+
+================================================================
+
+look for chilkat library
+
+===============
+
+inspect.stack()
+
+print_stack()
+
+traceback
+
+============================
+
+try:
+  	a = float(input())
+  	b = float(input())
+  	print('Your result is', a/b)
+except (ZeroDivisionError, ValueError, TypeError) as e:
+    print ('Error: ', e)
+finally:
+  	print("Goodbye")
+
+
+class CustomError(Exception)
+	pass
+
+raise CustomError('Something went on kerflunky')
+
+--------------------------------------------------
+
+if __name__== '__main__':
+	print "This program is being run by itself"
+else:
+	print "I am being imported from another module"
+
+
+def squaremath(x):
+	return x*x
+
+if __name__ == '__main__':
+============================================
+
+class OurClass(object):
+	def __init__(self,arg1,arg2):
+		self.arg1 = arg1
+
+	def printargs(self):
+		print self.arg1
+========
+Magic methods:
+
+class Car(object):
+	''' This is the class docstring.'''
+	def __init__(self,year,make,model):
+		self.year = str(year)
+		self.make = make
+		self.model = model
+		self.static = 'constant car data'
+
+	def __str__(self):
+		'''Formats a nice string.'''
+		return 'String representation: %s %s %s' %(self.year,self.make, self.model)
+
+	def printcar(self):
+		print('{0} {1} {2}'.format(self.year,self.make,self.model)
+		print (self.static)  # Just to show off an attribute fetch
+
+ns = Car('1990','Nissan','Sentra')
+str(ns)
+
+print ns
+
+print ns.name
+print ns.static
+
+==========================================
+Operator Overriding on magic methods
+==========================================
+
+class bar:
+    def __init__(self, a):
+        self.a = a
+
+    def __add__(self, obj):
+        return self.a + obj.a
+
+
+x = bar(10)
+y = bar(20)
+z = x + y
+
+class MotorCycle(Car):
+	pass
+
+========================================
+Generators
+=========
+resumable functions
+	return results
+	suspend/resume state
+
+Generator Expression
+	return results on demand instead of a full list
+
+Purpose: save memory
+		save computing cycles
+
+def gen(n):
+    for i in range(n):
+        yield i ** 2
+
+
+x = gen(5)
+
+print next(x)
+print next(x)
+print next(x)
+print next(x)
+print next(x)
+
+
+print z
+
+=============================================
+List comprehension
+
+lc = [i**2 for i in range(40)]
+
+Generator Expression - use paranthesis() instead of []
+
+gx = (i**2 for i in range(10))
+
+for k in gx:
+	print k
+====
+def makebold(fn):
+    def wrapped():
+        return "<b>" + fn() + "</b>"
+    return wrapped
+
+def makeitalic(fn):
+    def wrapped():
+        return "<i>" + fn() + "</i>"
+    return wrapped
+
+@makebold
+@makeitalic
+
+def hello():
+    return "hello"
+
+print hello()
+
+======================================================================================
+			Python 2.6                       |                 Python 3
+======================================================================================
+     print statement		         			 | 				      print function
+	   xrange()                          |              range
+	   long                              |              int
+	   1/2 = 0 (int)                     |              1/2 = 0.5
+	   ASCII Strings                     |              Unicode strings
+     % String form					           |              {} s.f { format}
+     raw_input()                       |              input()
+     except Ex,e                       |              except E as e
+----------------------------------------------------------------------------------------
+
+def et(myfunc):
+    def innerf(*args):
+        for i in range(8):
+            myfunc(*args)
+
+    return innerf
+
+@et
+def nondec1():
+    print 'eggs'
+
+@et
+def dec1():
+    print 'spam'
+
+nondec1()
+
+================================================================
+def et(myfunc):
+    def innerf(*args):
+        for i in range(8):
+            myfunc(*args)
+
+    return innerf
+
+@et
+def nondec1():
+    print 'eggs'
+
+@et
+def dec1():
+    print 'spam'
+
+nondec1()
+
+=============================================================
+
+#!/usr/bin/env python
+
+import os
+import subprocess
+import sys
+
+#Store all the hash to file array list in this dictionary
+matched_file = {}
+
+'''
+The function func walks through the given directory and finds the sha's of all the files and
+segregates in them in the list.
+'''
+
+def func(dirpath):
+        for path, subdirs, files in os.walk(dirpath):
+            for filename in files:
+                f = os.path.join(path, filename)
+                p = subprocess.Popen(['sha1sum', f], stdout=subprocess.PIPE,
+                                    stderr=subprocess.PIPE)
+                out, err = p.communicate()
+                if len(err) == 0 :
+                    shakey = out.split()[0]
+                    if matched_file.has_key(shakey):
+                        pass
+                    else:
+                        matched_file[shakey] = []
+                    matched_file[shakey].append(f)
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        print 'Number of arguments:', len(sys.argv), 'arguments.'
+        print "USAGE: solution.py dirpath\n"
+        exit()
+    dir_path = sys.argv[1]
+    func(dir_path)
+#The set of all the values in the matched_file contains the files with the same content
+    output_all = { }
+    output_all["matches"] = matched_file.values()
+
+    print output_all
+
+============================================================
+#!/usr/bin/env python
+
+import xml.etree.ElementTree as ET
+
+
+
+def func(filename,name):
+    tree = ET.parse(filename)
+    root = tree.getroot()
+    config={}
+    for rev_element in root.find(name):
+        config[rev_element.tag] = rev_element.text
+    return config
+
+config={}
+
+config=func('config.xml','x86')
+print config
+
+config=func('config.xml','arm')
+print config
+
+===========================================
+def rreverse(s):
+    if s == "":
+        return s
+    else:
+        return rreverse(s[1:]) + s[0]
+
+===========================================
+
+Python is an
+    interpreted language
+===========================================
+def print_directory_contents(sPath):
+    import os
+    for sChild in os.listdir(sPath):
+        sChildPath = os.path.join(sPath,sChild)
+        if os.path.isdir(sChildPath):
+            print_directory_contents(sChildPath)
+        else:
+            print(sChildPath)
+
+def hamming(s1,s2):
+    if len(s1) != len(s2):
+        raise ValueError("Not defined - unequal length sequences")
+    return sum(c1 != c2 for c1,c2 in zip(s1,s2))
+
+if __name__ == '__main__':
+    print(hamming("karolin", "kathrin")) # 3
+    print(hamming("karolin", "kerstin")) # 3
+    print(hamming("1011101", "1001001")) # 2
+    print(hamming("2173896", "2233796")) # 3
+=====================================================
+
+
+def fizzBuzz(n):
+    # Write your code here
+    for i in range(1,n+1):
+        if i%3 == 0 and i%5 == 0 :
+            print("FizzBuzz")
+        elif i%3 == 0:
+            print("Fizz")
+        elif i%5 == 0:
+            print("Buzz")
+        else:
+            print(i)
+=====================================================
+import math
+def isPrime(n)
+    if n <= 1:
+        return False
+    if n == 2:
+        return True
+    if n % 2 == 0:
+        return False
+    for t in range(3, int(math.sqrt(n)+1),2):
+        if n % t == 0:
+            return False
+    return True
+
+print [n for n in range(100) if isPrime(n)]
+
+================================================
+def reverse(input):
+    print input
+    if len(input) <= 1:
+	    return input
+
+    return reverse(input[1:]) + input[0]
+
+s = 'reverse'
+print(reverse(s))
+
+===================================================
+N = 9
+DIGIT = 4
+s = 0
+for i in range(1,DIGIT+1):
+    s += int(str(N)*i) # '9'*3 = '999'
+print s
+
+=====================================================
+import copy
+
+class A(object):
+    def __init__(self,s):
+        self.x = s
+
+a = A("Hello")
+b = a
+a1 = copy.copy(a)
+a2 = copy.deepcopy(a)
+
+print id(a) == id(b)
+
+print a1.x
+print a2.x
+
+======================================================
+# iterative
+def fibi(n):
+   a, b = 0, 1
+   for i in range(0,n):
+     a, b = b, a+b
+   return a
+
+# recursive
+def fibr(n):
+   if n == 0: return 0
+   if n == 1: return 1
+   return fibr(n-2)+fibr(n-1)
+
+for i in range(10):
+   print (fibi(i), fibr(i))
+
+======================================================
+
+
+def fib_generator(n):
+    a,b = 0,1
+    for i in range(n):
+        yield i,a
+        a,b = b,a+b
+
+for item in fib_generator(10):
+   print(item)
+
+======================================================
+import collections
+
+a = [10,30,50,70,70,30,40,30,10]
+
+b = collections.Counter(a)
+print b
+
+for k,v in collections.Counter(a).items():
+    print k,v
+
+
+c = ["Gana","Raja", "Monday", "Tuesday"]
+
+d = collections.Counter(c)
+
+print dict(d.items())
+======================================================
+a = [10,30,50,70,70,30,40,30,10]
+
+d = {}
+for i in a:
+    if d.has_key(i):
+        d[i] += 1
+    else:
+        d[i] = 0
+
+print d.keys()
+======================================================
+
+def reverse_words(message):
+    reverse = message[::-1]
+    words = reverse.split()
+    r_words = []
+    for word in words:
+        r_words.append(word[::-1])
+
+    print " ".join(r_words)
+
+reverse_words("The world is bad")
+
+
+======================================================
+
+import itertools
+def isPalindrome(w):
+   for i in range((len(w)+1)/2):
+      if w[i] != w[-i-1]:
+         return False
+   return True
+
+if __name__ == "__main__":
+   word = "civic"
+   for w in itertools.permutations(word):
+      word = "".join(w)
+      print "Is %s palindrome ? %s"  %(word, isPalindrome(word))
+
+======================================================
+ REMOVE DUPLICATE ELEMENTS
+ ==========================
+ a = [1,2,9,7,5,1,2,3]
+print a
+[a.remove(x) for x in a if a.count(x) > 1]
+print a
+
+==
+a = [1,2,9,7,5,1,2,3]
+a.sort()
+item = a[-1]
+for i in range(len(a)-2,-1,-1):
+   if a[i] == item:
+      del a[i]
+   else:
+      item = a[i]
+print a
+=====================================================
+a = [3, 4, 6, 10, 11, 18]
+b = [1, 5, 7, 12, 13, 19, 21]
+c = []
+
+while a and b:
+    if a[0] < b[0]:
+        c.append(a.pop(0))
+    else:
+        c.append(b.pop(0))
+
+# either a or b can be not empty
+print c + a + b
+
+======================================================
+#!/usr/bin/env python
+
+import sys
+
+# input comes from STDIN (standard input)
+for line in sys.stdin:
+    # remove leading and trailing whitespace
+    line = line.strip()
+    # split the line into words
+    words = line.split()
+    # increase counters
+    for word in words:
+        # write the results to STDOUT (standard output);
+        # what we output here will be the input for the
+        # Reduce step, i.e. the input for reducer.py
+        #
+        # tab-delimited; the trivial word count is 1
+        print '%s\t%s' % (word, 1)
+
+======================================================
+#!/usr/bin/env python
+
+from operator import itemgetter
+import sys
+
+current_word = None
+current_count = 0
+word = None
+
+# input comes from STDIN
+for line in sys.stdin:
+    # remove leading and trailing whitespace
+    line = line.strip()
+
+    # parse the input we got from mapper.py
+    word, count = line.split('\t', 1)
+
+    # convert count (currently a string) to int
+    try:
+        count = int(count)
+    except ValueError:
+        # count was not a number, so silently
+        # ignore/discard this line
+        continue
+
+    # this IF-switch only works because Hadoop sorts map output
+    # by key (here: word) before it is passed to the reducer
+    if current_word == word:
+        current_count += count
+    else:
+        if current_word:
+            # write result to STDOUT
+            print '%s\t%s' % (current_word, current_count)
+        current_count = count
+        current_word = word
+
+# do not forget to output the last word if needed!
+if current_word == word:
+    print '%s\t%s' % (current_word, current_count)
+
+
+=====================================================
+
+#!/usr/bin/env python
+"""A more advanced Mapper, using Python iterators and generators."""
+
+import sys
+
+def read_input(file):
+    for line in file:
+        # split the line into words
+        yield line.split()
+
+def main(separator='\t'):
+    # input comes from STDIN (standard input)
+    data = read_input(sys.stdin)
+    for words in data:
+        # write the results to STDOUT (standard output);
+        # what we output here will be the input for the
+        # Reduce step, i.e. the input for reducer.py
+        #
+        # tab-delimited; the trivial word count is 1
+        for word in words:
+            print '%s%s%d' % (word, separator, 1)
+
+if __name__ == "__main__":
+    main()
+
+==============================================================
+
+#!/usr/bin/env python
+"""A more advanced Reducer, using Python iterators and generators."""
+    # groupby groups multiple word-count pairs by word,
+    # and creates an iterator that returns consecutive keys and their group:
+    #   current_word - string containing a word (the key)
+    #   group - iterator yielding all ["&lt;current_word&gt;", "&lt;count&gt;"] items
+
+from itertools import groupby
+from operator import itemgetter
+import sys
+
+def read_mapper_output(file, separator='\t'):
+    for line in file:
+        yield line.rstrip().split(separator, 1)
+
+def main(separator='\t'):
+    # input comes from STDIN (standard input)
+    data = read_mapper_output(sys.stdin, separator=separator)
+    for current_word, group in groupby(data, itemgetter(0)):
+        try:
+            total_count = sum(int(count) for current_word, count in group)
+            print "%s%s%d" % (current_word, separator, total_count)
+        except ValueError:
+            # count was not a number, so silently discard this item
+            pass
+
+if __name__ == "__main__":
+    main()
+
+==========================================
+from itertools import groupby
+
+things = [("animal", "bear"), ("animal", "duck"), ("plant", "cactus"), ("vehicle", "speed boat"), ("vehicle", "school bus")]
+
+for key, group in groupby(things, lambda x: x[0]):
+    for thing in group:
+        print "A %s is a %s." % (thing[1], key)
+    print " "
+
+===========================================================
+from itertools import groupby
+from operator import itemgetter
+
+things = [("animal", "bear"), ("animal", "duck"), ("plant", "cactus"), ("vehicle", "speed boat"), ("vehicle", "school bus")]
+
+for key, group in groupby(things, lambda x: x[0]):
+    for thing in group:
+        print "A %s is a %s." % (thing[1], key)
+    print " "
+============================================================
+from itertools import groupby
+from operator import itemgetter
+
+things = [("animal", "bear"), ("animal", "duck"), ("plant", "cactus"), ("vehicle", "speed boat"), ("vehicle", "school bus")]
+
+for key, group in groupby(things, itemgetter(0)):
+    for thing in group:
+        print "A %s is a %s." % (thing[1], key)
+    print " "
+==================================================
+import re
+
+line = "India is great"
+
+expression = re.compile("(^I.*)")
+
+info1 = expression.match(line)
+
+print info1.groups()[0]
+
+print expression.search(line).group(0)
+
+==================================================
+if cookie and not cookie.isspace():
+    # the string is non-empty
+else:
+    # the string is empty
+==================================================
+
+from package import *
+
+====================================================
+Singleton
+==========
+Method 1: A decorator
+
+def singleton(class_):
+  instances = {}
+  def getinstance(*args, **kwargs):
+    if class_ not in instances:
+        instances[class_] = class_(*args, **kwargs)
+    return instances[class_]
+  return getinstance
+
+@singleton
+class MyClass(BaseClass):
+  pass
+
+=======================================================
+  import functools
+
+
+  def add_dollar_symbol(func):
+      @functools.wraps(func)
+      def wrapper(*args, **kwargs):
+          # 1. Run the function to get the raw total
+          total = func(*args, **kwargs)
+
+          # 2. Add the '$' sign and return it as a string
+          return f"${total}"
+
+      return wrapper
+
+
+  # --- How to use it ---
+
+
+  @add_dollar_symbol
+  def add_prices(price1, price2):
+      return price1 + price2
+
+
+  # Run the function
+  print(add_prices(10, 25))  # Output: $35
+
+
+
+
+=======================================================
+vowels = "aeiou"
+
+def reverseVowels(string):
+    vowels_list = []
+    string_list = list(string)
+
+    for index,letter in enumerate(string_list):
+        if letter in vowels:
+            vowels_list.append(letter)
+
+    reversed_vowels_list = list(reversed(vowels_list))
+
+    new_string_list = list(string_list)
+    for index,vowel in enumerate(vowels_list):
+        idx_vowel_in_string =  string_list.index(vowel)
+        new_string_list[idx_vowel_in_string] = reversed_vowels_list[index]
+
+    print new_string_list
+
+reverseVowels("aupiple")
+=====================================================
+a = [1,2,1,3,4,4,4,5,5]
+o=[]
+for i in a:
+    if i not in o:
+        o.append(i)
+
+
+print o
+-------------------------------------------------------
+a = [1,2,1,3,4,4,4,5,5]
+
+for i,elem in enumerate(a):
+    while elem in a:
+        a.remove(elem)
+    a.insert(i,elem)
+
+print a
+
+
+===========================================================
+class Node:
+    # Constructor to create a new binary node
+    def __init__(self, key):
+        self.key =  key
+        self.left = None
+        self.right = None
+
+# Finds the path from root node to given root of the tree.
+# Stores the path in a list path[], returns true if path
+# exists otherwise false
+def findPath( root, path, k):
+
+    # Baes Case
+    if root is None:
+        return False
+
+    # Store this node is path vector. The node will be
+    # removed if not in path from root to k
+    path.append(root.key)
+
+    # See if the k is same as root's key
+    if root.key == k :
+        return True
+
+    # Check if k is found in left or right sub-tree
+    if ((root.left != None and findPath(root.left, path, k)) or
+            (root.right!= None and findPath(root.right, path, k))):
+        return True
+
+    # If not present in subtree rooted with root, remove
+    # root from path and return False
+
+    path.pop()
+    return False
+
+# Returns LCA if node n1 , n2 are present in the given
+# binary tre otherwise return -1
+def findLCA(root, n1, n2):
+
+    # To store paths to n1 and n2 fromthe root
+    path1 = []
+    path2 = []
+
+    # Find paths from root to n1 and root to n2.
+    # If either n1 or n2 is not present , return -1
+    if (not findPath(root, path1, n1) or not findPath(root, path2, n2)):
+        return -1
+
+    # Compare the paths to get the first different value
+    i = 0
+    while(i < len(path1) and i < len(path2)):
+        if path1[i] != path2[i]:
+            break
+        i += 1
+    return path1[i-1]
+
+
+# Driver program to test above function
+# Let's create the Binary Tree shown in above diagram
+root = Node(1)
+root.left = Node(2)
+root.right = Node(3)
+root.left.left = Node(4)
+root.left.right = Node(5)
+root.right.left = Node(6)
+root.right.right = Node(7)
+
+print "LCA(4, 5) = %d" %(findLCA(root, 4, 5,))
+print "LCA(4, 6) = %d" %(findLCA(root, 4, 6))
+print "LCA(3, 4) = %d" %(findLCA(root,3,4))
+print "LCA(2, 4) = %d" %(findLCA(root,2, 4))
+
+===============================================================
+myList = [1, 2, 3, 1, 2, 5, 6, 7, 8]
+cleanlist = []
+[cleanlist.append(x) for x in myList if x not in cleanlist]
+===============================================================
+
+L = [1,2,4,8,16,32,64,128,256,512,1024,32768,65536,4294967296]
+
+from collections import defaultdict
+
+d = defaultdict(list)
+for i in L:
+    d[len(str(i))].append(i)
+print d
+===============================================================
+import random
+
+def cf():
+    while True:
+        val = yield
+        print val,
+
+def pf(c):
+    while True:
+        val = random.randint(1,10)
+        c.send(val)
+        yield
+
+if __name__ == '__main__':
+    c = cf()
+    c.send(None)
+    p = pf(c)
+
+    for wow in range(10):
+        next(p)
+================================================================
+def dollar(fn):
+    def new(*args):
+        return '$' + str(fn(*args))
+    return new
+
+@dollar
+def price(amount, tax_rate):
+    return amount + amount*tax_rate
+
+print price(100,0.1)
+
+=================================================================
+def app(environ, start_response):
+    start_response('200 OK', [('Content-Type', 'text/html')])
+    return [b'Hello, world!']
+
+if __name__ == '__main__':
+    try:
+        from wsgiref.simple_server import make_server
+        httpd = make_server('', 8080, app)
+        print('Serving on port 8080...')
+        httpd.serve_forever()
+    except KeyboardInterrupt:
+        print('Goodbye.')
+
+=================================================================
+class A(object):
+    def __init__(self,a):
+        print "Initialising A"
+
+class B(A):
+    def __init__(self):
+        super(self.__class__, self).__init__(1)
+        print "Initialising B"
+b = B()
+a = A(1)
+=================================================================
+To properly initialize a two-dimensional list, we must ensure that each cell of
+the primary list refers to an independent instance of a secondary list. This can be
+accomplished through the use of Python’s list comprehension syntax.
+data = [ [0] * c for j in range(r) ]
+===================================================================
+def Max(list):
+    if len(list) == 1:
+        return list[0]
+    else:
+        m = Max(list[1:])
+        return m if m > list[0] else list[0]
+
+def main():
+    list = eval(raw_input(" please enter a list of numbers: "))
+    print("the largest number is: ", Max(list))
+====================================================================
+===================================================================
+import pickle
+
+a = {'hello': 'world'}
+
+with open('filename.pickle', 'wb') as handle:
+    pickle.dump(a, handle, protocol=pickle.HIGHEST_PROTOCOL)
+
+with open('filename.pickle', 'rb') as handle:
+    b = pickle.load(handle)
+
+print a == b
+====================================================================
+#python 3
+import json
+from urllib.request import urlopen
+
+def getCountry(ipAddress):
+    response = urlopen("http://freegeoip.net/json/"+ipAddress).read().decode('utf-8')
+    responseJson = json.loads(response)
+    return responseJson.get("country_code")
+print(getCountry("50.78.253.58"))
+====================================================================
+#python 2.7
+
+import json
+import urllib
+
+def getCountry(ipAddress):
+    response = urllib.urlopen("http://freegeoip.net/json/"+ipAddress).read().decode('utf-8')
+    responseJson = json.loads(response)
+    print responseJson
+    return responseJson.get("country_code")
+print(getCountry("50.78.253.58"))
+
+========================================================================
+python 3.0
+===========
+import  requests
+from collections import Counter
+
+url = "http://data.police.uk/api/crimes-street/all-crime?lat=53.396246&lng=-2.646960&date=2013-03"
+json_obj = requests.get(url).json()
+
+c = Counter(player['category'] for player in json_obj)
+print(c)
+
+=============================================================
+python 2.7
+==========
+import  urllib
+from collections import Counter
+import json
+
+url = "http://data.police.uk/api/crimes-street/all-crime?lat=53.396246&lng=-2.646960&date=2013-03"
+json_obj = json.loads(urllib.urlopen(url).read().decode("utf-8"))
+
+c = Counter(player['category'] for player in json_obj)
+print(dict(c))
+==============================================================
+python 2.7
+============
+
+from collections import Counter
+import json
+
+fptr = open("./file.json",'r')
+
+jptr = json.load(fptr)
+
+print Counter(jp['hse'] for jp in jptr )
+===============================================================
+
+array = []
+def process(node):
+    if len(array == 3):
+        return array
+    if node.right != None:
+        process(node.right)
+    array.append(node.value)
+    if node.left != None:
+        process(node.left)
+
+
+ # Sam's solution
+stuff = [ 2, 18, 9, 10, 14, 6, -6, 30, 26, 0, 5 ]
+
+target = 20
+
+i = 1
+for elem1 in stuff:
+    for elem2 in range(i, len(stuff)):
+        if elem1 + elem2 == target:
+            print '(%s, %s)' % (elem1, elem2)
+    i += 1
+============================================================
+ss = "I like ice cream. Ice cream is makes us cool when we have it summer"
+
+result = { }.fromkeys(ss.split(), 0)
+
+print(result)
+
+for word in ss.split():
+    if word in result:
+        result[word] += 1
+    else:
+        result[word] = 0
+
+print(result)
+
+============================================================
+#str = 'aaaaeddddxxaaaaffbbbbzzppppx'
+str = 'xxxxxxxaaaaaaaaa'
+result = []
+
+l = len(str)
+i = 0
+while(i < l ):
+    x = str[i]
+    j = i + 1
+    cnt = 1
+    while(j < l and str[j] == x):
+        j += 1
+        cnt += 1
+    if(cnt > 3):
+        result.append(x)
+    i = j
+
+print(result)
+
+
+===================================================
+# Python program to find the longest
+# palindromic substring.
+
+# Function to check if a substring
+# s[low..high] is a palindrome
+def checkPal(str, low, high):
+    while low < high:
+        if str[low] != str[high]:
+            return False
+        low += 1
+        high -= 1
+    return True
+
+# Function to find the longest palindrome substring
+def longestPalindrome(s):
+
+    # Get length of input string
+    n = len(s)
+
+    # All substrings of length 1 are palindromes
+    maxLen = 1
+    start = 0
+
+    # Nested loop to mark start and end index
+    for i in range(n):
+        for j in range(i, n):
+
+            # Check if the current substring is
+            # a palindrome
+            if checkPal(s, i, j) and (j - i + 1) > maxLen:
+                start = i
+                maxLen = j - i + 1
+
+    return s[start:start + maxLen]
+
+if __name__ == "__main__":
+    s = "forgeeksskeegfor"
+    print(longestPalindrome(s))
+===================================================
+import asyncio
+
+async def say_hello(name, delay):
+    """
+    A simple coroutine that prints a greeting after a delay.
+    """
+    print(f"Hello, {name}! (starting)")
+    await asyncio.sleep(delay)  # Simulate an I/O-bound operation
+    print(f"Hello, {name}! (finished after {delay} seconds)")
+
+async def main():
+    """
+    The main coroutine that orchestrates other coroutines.
+    """
+    # Create multiple tasks to run concurrently
+    task1 = asyncio.create_task(say_hello("Alice", 2))
+    task2 = asyncio.create_task(say_hello("Bob", 1))
+    task3 = asyncio.create_task(say_hello("Charlie", 3))
+
+    # Wait for all tasks to complete
+    await asyncio.gather(task1, task2, task3)
+    print("All greetings completed!")
+
+if __name__ == "__main__":
+    asyncio.run(main())
+
+===================================================
+
+# A dataset has different device types: "ssw", "fsw", "esw"
+# Each device belongs to a datacenter: "atn1", "lla2", "prn1", etc.
+# Write a function or class to generate the best possible data
+# structure to group this dataset better.
+devices = [
+'ssw001.atn1', 'ssw002.atn1', 'ssw003.atn1', 'ssw012.prn1',
+'ssw004.atn1', 'ssw005.atn1', 'ssw006.prn1', 'ssw007.prn1',
+'ssw008.lla2', 'ssw009.lla2', 'ssw010.lla2', 'ssw011.lla2',
+'esw001.atn1', 'esw002.atn1', 'esw003.atn1', 'esw004.atn1',
+'esw005.atn1', 'esw006.atn1', 'esw007.lla2', 'esw008.lla2',
+'fsw001.atn1', 'fsw002.atn1', 'fsw003.atn1', 'fsw004.atn1',
+'fsw001.atn1', 'fsw002.atn2', 'fsw003.lla2', 'fsw004.lla2',
+'pr01.atn1'
+]
+"""
+1. Find out all the device types per datacenter
+2. Find out all the devices (device names) in atn1 datacenter
+3. Remove all the devices in prn1 datacenter
+4. Can you tell me the code complexity or otherwise known as BigO O()
+"""
+
+# import re
+
+# regex = "([a-z]+)(\d+)\.(.*)"
+
+# device_details = {  'device_types': {}, 'devices': {}}
+
+# for device in devices:
+#     groups = re.match(regex,device)
+
+#     if groups[3] in device_details['device_types']:
+#         if groups[1] not in device_details['device_types'][groups[3]]:
+#             device_details['device_types'][groups[3]].append(groups[1])
+#             device_details['devices'][groups[3]].append(device)
+#     else:
+#         device_details['device_types'][groups[3]] = [groups[1]]
+#         device_details['devices'][groups[3]] = [device]
+
+
+
+# print("Device types per data center")
+# print(device_details['device_types'])
+
+# print("All the devices (device names) in atn1 datacenter")
+# print(device_details['devices']['atn1'])
+
+
+# print("Removing all devices from datacenter from prn1 datacenter")
+
+
+# devices_new = list(filter(lambda x: re.search('prn1', x) is None,  devices))
+
+# print(devices_new)
+
+# Big O(n)
+
+# 1. is linear = n
+# 2. we are able to get the details of devices during the first run is O(n)
+# 3. Removing all the devices for a particular data center is kind of O(n2) if length of the string is considered but otherwise it is linear - O(n)
+
+#=================WORKING=====================
+
+# ====================================Rebuilding in Class==========
+
+import re
+
+regex = "([a-z]+)(\d+)\.(.*)"
+
+class DeviceProcessor:
+    def __init__(self, devices):
+        self.devices = devices
+        self.device_details = {  'device_types': {}, 'devices': {}}
+
+    def get_device_details(self):
+        for device in self.devices:
+            groups = re.match(regex,device)
+            if groups[3] in self.device_details['device_types']:
+                if groups[1] not in self.device_details['device_types'][groups[3]]:
+                    self.device_details['device_types'][groups[3]].append(groups[1])
+                    self.device_details['devices'][groups[3]].append(device)
+            else:
+                self.device_details['device_types'][groups[3]] = [groups[1]]
+                self.device_details['devices'][groups[3]] = [device]
+
+
+    def print_device_types(self):
+        print("Device Types")
+        print(self.device_details['device_types'])
+
+    def print_device_details(self, data_center):
+        print("Devices for the particular data center = {0}".format(data_center))
+        if data_center in self.device_details['devices']:
+            print(self.device_details['devices'][data_center])
+
+    def remove_devices_from_data_center(self, data_center):
+        print("Devices after removing for data center = {0}".format(data_center))
+        devices_new = list(filter(lambda x: re.search(data_center, x) is None,  self.devices))
+        print(devices_new)
+
+
+
+dp = DeviceProcessor(devices)
+
+dp.get_device_details()
+dp.print_device_types()
+dp.print_device_details('atn1')
+dp.remove_devices_from_data_center('prn1')
+
+# Big O(n)
+
+# 1. is linear = n
+# 2. we are able to get the details of devices during the first run is O(n)
+# 3. Removing all the devices for a particular data center is kind of O(n2) if length of the string is considered but otherwise it is linear - O(n)
+
+==========
+matrix multiplication using np
+1. Using np.dot():
+
+import numpy as np
+
+# Example 1: Multiplying two 2x2 matrices
+matrix_a = np.array([[1, 2], [3, 4]])
+matrix_b = np.array([[5, 6], [7, 8]])
+result_dot = np.dot(matrix_a, matrix_b)
+print(result_dot)
+# Output:
+# [[19 22]
+#  [43 50]]
+
+# Example 2: Multiplying a matrix and a vector
+vector = np.array([9, 10])
+result_vector = np.dot(matrix_a, vector)
+print(result_vector)
+# Output:
+# [29 67]
+
+2. Using np.matmul():
+
+import numpy as np
+
+# Example 1: Multiplying two 2x2 matrices
+matrix_a = np.array([[1, 2], [3, 4]])
+matrix_b = np.array([[5, 6], [7, 8]])
+result_matmul = np.matmul(matrix_a, matrix_b)
+print(result_matmul)
+# Output:
+# [[19 22]
+#  [43 50]]
+
+# Example 2: Multiplying a 2x2 matrix with a 2x3 matrix
+matrix_c = np.array([[1, 2, 3], [4, 5, 6]])
+result_matmul2 = np.matmul(matrix_a, matrix_c)
+print(result_matmul2)
+# Output:
+# [[15 18 21]
+#  [33 39 45]]
+
+3. Using the @ operator:
+
+import numpy as np
+
+# Example 1: Multiplying two 2x2 matrices
+matrix_a = np.array([[1, 2], [3, 4]])
+matrix_b = np.array([[5, 6], [7, 8]])
+result_at = matrix_a @ matrix_b
+print(result_at)
+# Output:
+# [[19 22]
+#  [43 50]]
+
+===========
+def extract_data_frames(dataFrames):
+    results = []
+    for frame in dataFrames:
+        bytes_list = frame.strip().split()
+
+        # Locate FF
+        ff_index = bytes_list.index('FF')
+        length_hex = bytes_list[ff_index + 1]
+        pattern = bytes_list[ff_index + 2]
+
+        length = int(length_hex, 16)
+
+        # Search for pattern after the header
+        search_start = ff_index + 3
+        content_start_index = -1
+        for i in range(search_start, len(bytes_list)):
+            if bytes_list[i] == pattern:
+                content_start_index = i + 1
+                break
+
+        content = bytes_list[content_start_index : content_start_index + length]
+        results.append(' '.join(content))
+
+    return results
+
+
+    dataFrames = [
+        "FF 02 00 00 01 02",
+        "FF 03 FE 00 FE 01 02 0A"
+    ]
+
+    output = extract_data_frames(dataFrames)
+    for line in output:
+        print(line)
+
+=================
+Prompt Engineering
+    Prompts needs to be
+      1. Structured
+      2. Clarity
+      3. Precision
+
+Advanced Techniques in Prompt Engineering
+
+Zero-Shot Learning
+  Craft prompts that enable AI to perform tasks even without prior training on specific
+  examples.
+Chain-of-Thought (CoT)
+  Break down complex tasks into a sequence of smaller, more manageable prompts,
+
+ROUGE-L and BERTScore scores stay consistent regardless of the politeness level
+============================================================================================
+import pandas as pd
+import pyarrow as pa
+import pyarrow.parquet as pq
+
+# Create a sample Pandas DataFrame
+data = {'Name': ['Alice', 'Bob', 'Charlie'],
+        'Age': [25, 30, 35],
+        'City': ['New York', 'London', 'Paris']}
+df = pd.DataFrame(data)
+
+# Convert the Pandas DataFrame to an Arrow Table
+table = pa.Table.from_pandas(df)
+
+# Write the Arrow Table to a Parquet file
+pq.write_table(table, 'sample_data.parquet')
+
+print("Parquet file 'sample_data.parquet' created successfully.")
+============================================================================================
+# Read the Parquet file into an Arrow Table
+table = pq.read_table('sample.parquet')
+
+# Convert the Arrow Table to a Pandas DataFrame
+df = table.to_pandas()
+
+print(df)
+============================================================================================
+add = lambda x,y: x+y
+
+add(1,2)
+
+walrus  operator
+
+
+import json
+
+d = json.load(s)
+
+d['employeee']['name']
+===================
+a = [1,2,3,4,5,6,7,8,9]
+
+n = 10
+
+s =  "I hope this day was a Sunday"
+
+output  = "Sunday a was"
+
+arr = s.split()
+
+arr = arr[::-1]
+
+arr  = [x.capitalize() for x in arr]
+
+print(' '.join(arr))
+
+a = [ 1, 4, 7, 9, 13, 15]
+
+
+x = 20
+
+for i, v in enumerate(a):
+  if x - v in a:
+    print(i, v, x - v)
+
+====================================================================================================
+Write Python 3 code in this online editor and run it.
+# Problem: Given a stream of sensor data, write a function to batch the data every 10 messages
+and compute average temperature.
+
+
+# [22.5, 23.0, 22.8, 24.1, 25.0, 23.5, 24.0, 22.9, 23.3, 24.2, 25.1, 23.8]
+
+# [23.53]
+
+def stream_processor(arr,batch_size):
+   result = []
+   arr_len = len(arr)
+   i = 0
+   while i < arr_len:
+       tmp = sum(arr[i:i+batch_size]) / batch_size
+       result.append(tmp)
+       i += batch_size
+       if arr_len - i < 10 :
+           return result
+
+
+arr = [22.5, 23.0, 22.8, 24.1, 25.0, 23.5, 24.0, 22.9, 23.3, 24.2, 25.1, 23.8]
+batch_size = 10
+print(stream_processor(arr,batch_size))
+
+
+def confusion_matrix(actual, predicted):
+   conf_values = ["pass", "fail"]
+   result = {}.fromkeys(conf_values)
+   [result[key] = {}.from]
+
+   for i in range(len(actual)):
+       if actual[i] == predicted[i]:
+           result['pass'] [predicted[i]] += 1
+       elif actual[i] != predicted[i] and actual[i] == 'fail':
+           result['fail'][actual[i]] += 1
+   return result
+
+actual = ['pass', 'fail', 'pass', 'pass', 'fail']
+predicted = ['pass', 'pass', 'fail', 'pass', 'fail']
+
+print(confusion_matrix(actual, predicted))
+
+====================================================================================
+
+def shortestPathBinaryMatrix(self, grid: List[List[int]]) -> int:
+        m = len(grid)-1
+        n = len(grid[0])-1
+        if grid[0][0] == 1 or grid[m][n] == 1:
+            return -1
+        q = deque([(0,0,1)])
+        while q:
+            x,y,level = q.popleft()
+            if x==m and y == n:
+                return level
+            for i, j in [(0, 1),(0, -1),(-1,-1),(-1,0),(-1,1),
+                    (1,-1), (1, 0), (1, 1)]:
+                ix, iy = x+i, y+j
+                if 0<= ix <=m and 0<=iy<=n and grid[ix][iy] == 0:
+                    grid[ix][iy] = 1
+                    q.append((ix,iy, level+1))
+        return -1
+
+
+====================================================================================
+#Get the first and last element of occurrence of an element in an array leetcode
+
+def searchRange
+def find_first(arr, x):
+    """Finds the first occurrence of x in arr."""
+    low, high = 0, len(arr) - 1
+    first_occurrence = -1
+    while low <= high:
+        mid = low + (high - low) // 2
+        if arr[mid] == x:
+            first_occurrence = mid
+            high = mid - 1  # Search in the left half for an earlier occurrence
+        elif arr[mid] < x:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return first_occurrence
+
+def find_last(arr, x):
+    """Finds the last occurrence of x in arr."""
+    low, high = 0, len(arr) - 1
+    last_occurrence = -1
+    while low <= high:
+        mid = low + (high - low) // 2
+        if arr[mid] == x:
+            last_occurrence = mid
+            low = mid + 1  # Search in the right half for a later occurrence
+        elif arr[mid] < x:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return last_occurrence
+
+first = find_first(nums, target)
+last = find_last(nums, target)
+
+return [first, last]
