@@ -1,3 +1,191 @@
+Because Python's map() returns a lazy iterator, you must pass the result to tuple() (or list()) to materialize a new tuple after transforming its elements. [1] (https://www.reddit.com/r/pythonhelp/comments/rifz28/how_to_map_a_tuples_values_into_another_tuple/), [2] (https://www.geeksforgeeks.org/python/python-map-function/)
+
+1. Mapping Over a Single Tuple
+
+Pass a function (or lambda) and your tuple to map(), then wrap it in tuple(). [1] (https://www.geeksforgeeks.org/python/python-map-function/), [2] (https://www.reddit.com/r/pythonhelp/comments/rifz28/how_to_map_a_tuples_values_into_another_tuple/)
+python
+nums = (1, 2, 3, 4)
+
+# Using a lambda function
+squared = tuple(map(lambda x: x ** 2, nums))
+print(squared)  # Output: (1, 4, 9, 16)
+
+# Using a built-in function
+words = ("apple", "banana", "cherry")
+lengths = tuple(map(len, words))
+print(lengths)  # Output: (5, 6, 6)
+Use code with caution.
+
+2. Mapping Over Multiple Tuples in Parallel
+
+You can pass multiple tuples to map(). Your function must accept as many arguments as there are tuples, and iteration stops as soon as the shortest tuple is exhausted. [1] (https://www.digitalocean.com/community/tutorials/python-map-function), [2] (https://www.geeksforgeeks.org/python/python-map-function/)
+python
+a = (1, 2, 3)
+b = (10, 20, 30, 40)
+
+sums = tuple(map(lambda x, y: x + y, a, b))
+print(sums)  # Output: (11, 22, 33)
+Use code with caution.
+
+3. Mapping Over a Sequence of Tuples
+
+When your iterable contains tuples (e.g., (x, y) pairs), map() passes each inner tuple as a single argument. You can index into the tuple inside a lambda or unpack it using itertools.starmap. [1] (https://www.youtube.com/watch?v=7e1u54GcgKE&t=706)
+python
+from itertools import starmap
+
+pairs = [(1, 2), (3, 4), (5, 6)]
+
+# Approach A: Indexing inside lambda
+products_a = tuple(map(lambda pair: pair[0] * pair[1], pairs))
+
+# Approach B: Automatic unpacking with starmap (cleaner)
+products_b = tuple(starmap(lambda x, y: x * y, pairs))
+
+print(products_b)  # Output: (2, 12, 30)
+Use code with caution.
+
+map() vs. Generator Expression
+
+For simple expressions, a generator expression passed directly to tuple() 
+• map(): tuple(map(str.upper, words)) (cleaner when passing an existing function without a lambda)
+
+• Generator expression: tuple(x ** 2 for x in nums)
+
+========================================
+def decorator(func):
+    def wrapper():
+        print("Before calling the function.")
+        func()
+        print("After calling the function.")
+    return wrapper
+
+@decorator
+def greet():
+    print("Hello, World!")
+greet()
+=================================
+def announce(func):
+    def wrapper():
+        print("--- Starting ---")
+        func()
+        print("--- Finished ---")
+    return wrapper
+
+@announce
+def say_hello():
+    print("Hello!")
+
+say_hello()
+=================================
+
+2. Handling Function Arguments (*args, **kwargs)
+
+If the decorated function takes parameters or returns a value, 
+the inner wrapper must accept *args and **kwargs and return the result. 
+Using @functools.wraps also preserves the original function's name and docstring.
+=========
+import functools
+
+def debug(func):
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        val = func(*args, **kwargs)
+        print(f"Ran {func.__name__} -> {val}")
+        return val
+    return wrapper
+
+@debug
+def double(n):
+    return n * 2
+
+double(4)  # Prints: Ran double -> 8
+
+===========================
+
+def run_times(count):
+    def decorator(func):
+        def wrapper(*args, **kwargs):
+            for _ in range(count):
+                func(*args, **kwargs)
+        return wrapper
+    return decorator
+
+@run_times(3)
+def ping():
+    print("Ping!")
+
+ping()  # Prints "Ping!" three times
+
+
+import functools
+
+# 1. WITHOUT @functools.wraps
+def debug_no_wraps(func):
+    def wrapper(*args, **kwargs):
+        print(f"Inside wrapper: {func.__name__}")  # Reads original `func`
+        return func(*args, **kwargs)
+    return wrapper
+
+# 2. WITH @functools.wraps
+def debug_with_wraps(func):
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        print(f"Inside wrapper: {func.__name__}")  # Reads original `func`
+        return func(*args, **kwargs)
+    return wrapper
+
+@debug_no_wraps
+def add(a, b):
+    """Adds two numbers."""
+    return a + b
+
+@debug_with_wraps
+def subtract(a, b):
+    """Subtracts two numbers."""
+    return a - b
+
+# Calling them looks identical:
+add(2, 3)         # Prints: Inside wrapper: add
+subtract(5, 2)    # Prints: Inside wrapper: subtract
+
+# Inspecting them from the outside reveals the difference:
+print(add.__name__)       # Output: wrapper (Lost!)
+print(add.__doc__)        # Output: None    (Lost!)
+
+print(subtract.__name__)  # Output: subtract (Preserved)
+print(subtract.__doc__)   # Output: Subtracts two numbers. (Preserved)
+
+
+
+================================================================================
+def longest_unique_substring(s: str) -> str:
+    last_seen = {}
+    left = 0
+    max_len = 0
+    best_start = 0
+
+    for right, char in enumerate(s):
+        # If char was seen inside the current window, jump 'left' past its last occurrence
+        if char in last_seen and last_seen[char] >= left:
+            left = last_seen[char] + 1
+        
+        last_seen[char] = right
+        
+        # Update the best window coordinates if the current window is larger
+        current_len = right - left + 1
+        if current_len > max_len:
+            max_len = current_len
+            best_start = left
+
+    return s[best_start : best_start + max_len]
+
+# Example usage:
+print(longest_unique_substring("abcabcbb"))  # Output: "abc"
+print(longest_unique_substring("pwwkew"))    # Output: "wke"
+print(longest_unique_substring("bbbbb"))     # Output: "b"
+================================================================================
+
+
 def longestUniqueSubstr(s):
     n = len(s)
     res = 0
@@ -54,18 +242,6 @@ asyncio.run(main())
 
 ================================================================================
 
-from fastapi import FastAPI
-
-app = FastAPI()
-
-@app.get("/")
-
-async ap.get(/hello/{name}):
-  if (len(name)!= 0):
-
-    return {result: {"name": 'Gana', "age": "35"}
-  else
-    return http.status = 404
 
 
 
@@ -74,31 +250,47 @@ Write a FastAPI endpoint /hello/{name} which:
     returns JSON response
     validates empty name
     returns proper HTTP error if invalid
-impo
-    async ap.get()->/users/{user_id}:
-      if (user_id < 0):
 
-        return http.status = 400
-
-    elif user_id > 1000:
-      return http.staus = 404
-      else
-        user_details = User.find_by_id(user_id)
-        return json
-from fastapi import FastAPI, HTTPException
+from typing import Annotated
+from fastapi import FastAPI, HTTPException, Path, status
+from pydantic import BaseModel
 
 app = FastAPI()
 
-@app.get("/hello/{name}")
-async def say_hello(name: str):
-    if not name.strip():
+
+class GreetingResponse(BaseModel):
+    message: str
+    name: str
+
+
+@app.get(
+    "/hello/{name}",
+    response_model=GreetingResponse,
+    status_code=status.HTTP_200_OK,
+)
+async def say_hello(
+    name: Annotated[
+        str,
+        Path(
+            min_length=1,
+            description="The name of the person to greet",
+            examples=["Alice"],
+        ),
+    ],
+) -> GreetingResponse:
+    cleaned_name = name.strip()
+
+    # Catch cases where the path parameter consists only of whitespace (e.g., "/hello/%20")
+    if not cleaned_name:
         raise HTTPException(
-            status_code=400,
-            detail="Name cannot be empty"
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="Name cannot be empty or contain only whitespace.",
         )
-    return {
-        "message": f"Hello {name}"
-    }
+
+    return GreetingResponse(
+        message=f"Hello, {cleaned_name}!",
+        name=cleaned_name,
+    )
 
 ================================================================================
 from fastapi import FastAPI, HTTPException
